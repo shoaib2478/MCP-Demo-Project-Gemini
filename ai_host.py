@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-import time
+# import time
 
 async def run_agent():
     # 1. Initialize the official Google GenAI SDK
@@ -22,7 +22,7 @@ async def run_agent():
             await session.initialize()
             mcp_tools = await session.list_tools()
             print(f"[2] Server handshake complete. Exposed tools: {[t.name for t in mcp_tools.tools]}")
-            time.sleep(90)            
+            # time.sleep(90)            
             # --- We translate the MCP tool into a Gemini Tool Schema ---
             gemini_tool = types.Tool(
                 function_declarations=[
